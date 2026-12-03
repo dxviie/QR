@@ -76,11 +76,12 @@ To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/
 
 ## QR Code API (Cloudflare Worker)
 
-`worker/` is a small Cloudflare Worker that returns a plottable QR code as SVG over HTTP. It replaces the
-old Val Town webhook and gives the same output for the same request.
+`worker/` is a small Cloudflare Worker that returns a plottable QR code as SVG over HTTP, at
+`https://hook.qr.d17e.dev`. It replaces the old Val Town webhook and gives the same output for the same
+request. Its documentation for users is the site's `/api` page (`src/routes/api/+page.svelte`).
 
 ```bash
-curl https://qr-code-webhook.<your-subdomain>.workers.dev -H "Content-Type: application/json" -d '{"value":"https://qr.d17e.dev","ecl":"L","penMmSize":0.5}'
+curl https://hook.qr.d17e.dev -H "Content-Type: application/json" -d '{"value":"https://qr.d17e.dev","ecl":"L","penMmSize":0.5}'
 ```
 
 - `value`: the content to encode
@@ -110,6 +111,7 @@ Cloudflare dashboard under the Worker's Settings > Build:
 | Deploy command    | `npx wrangler deploy`                     |
 | Build watch paths | include `worker/*`                        |
 | Worker name       | `qr-code-webhook`, as in `wrangler.jsonc` |
+| Custom domain     | `hook.qr.d17e.dev` (Settings > Domains)   |
 
 ## License
 
