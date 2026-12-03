@@ -62,6 +62,14 @@ To preview the production build:
 npm run preview
 ```
 
+### Business card pages and media
+
+The `/bc/[slug]` pages are prerendered from the `QrPages` collection in Directus, so the build needs
+`DIRECTUS_URL`, `DIRECTUS_LOGIN` and `DIRECTUS_PASS`. The CMS is only read during the build: images are
+served from the public CDN at `https://media.d17e.dev`, keyed by the Directus file id (see `src/lib/media.js`).
+The build checks that every image URL exists on the CDN, and `npm run build` fails if the output mentions
+the CMS host (`scripts/check-cms-hosts.js`).
+
 ## Deployment
 
 To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.

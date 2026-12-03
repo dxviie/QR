@@ -26,8 +26,14 @@
   </section>
 
   <div class="image-container">
-    <img src={`https://directus.d17e.dev/assets/${post.blankOutImage}?format=jpg&quality=70`}
-         alt={`Image of the actual card for slug ${post.slug}`}>
+    {#if post.blankOutImage}
+      <img src={post.blankOutImage.src}
+           srcset={post.blankOutImage.srcset || undefined}
+           sizes="(min-width: 42rem) 40rem, calc(100vw - 2rem)"
+           width={post.blankOutImage.width}
+           height={post.blankOutImage.height}
+           alt={`Image of the actual card for slug ${post.slug}`}>
+    {/if}
   </div>
 
   <section class="content-section">
@@ -38,8 +44,14 @@
   </section>
 
   <div class="image-container">
-    <img src={`https://directus.d17e.dev/assets/${post.outlineImage}?format=jpg&quality=70`}
-         alt={`Image of the full artwork titled ${post.title} with an outline of where the card was cut out.`}>
+    {#if post.outlineImage}
+      <img src={post.outlineImage.src}
+           srcset={post.outlineImage.srcset || undefined}
+           sizes="(min-width: 42rem) 40rem, calc(100vw - 2rem)"
+           width={post.outlineImage.width}
+           height={post.outlineImage.height}
+           alt={`Image of the full artwork titled ${post.title} with an outline of where the card was cut out.`}>
+    {/if}
   </div>
 
   <section class="content-section">
