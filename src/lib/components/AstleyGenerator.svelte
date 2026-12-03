@@ -74,6 +74,7 @@
         qrData.push(row);
       }
       qrPaths = generateQrSVGPaths(qrData, penWidth, overlap, transparent);
+      qrPaths.pop(); // the last entry is the total path length, not a path
       if (svgContainer) {
         svgContainer.innerHTML = qrPaths.join('');
       }
@@ -86,7 +87,7 @@
 
   function downloadPlottableSVG() {
     const svg = `<svg width="${plottableQrSize}" height="${plottableQrSize}" viewBox="${plottableQrViewBox}" xmlns="http://www.w3.org/2000/svg">
-            ${qrPaths.map(path => `<path d="${path}" fill="none" stroke="black" stroke-width="${penWidth}" stroke-linecap="round" opacity=${transparent ? .7 : 1}/>`).join('')}
+            ${qrPaths.join('')}
         </svg>`;
     const blob = new Blob([svg], {type: 'image/svg+xml'});
     const url = URL.createObjectURL(blob);
@@ -142,9 +143,9 @@
     <p class="explainer">This image to plottable SVG conversion is very bare-bones by design. It was really just made to turn pictures of QR codes into
       plottable QR codes. It just doesn't care much if you actually feed it a QR or not and <i>works</i> either way.<br/><br/>
       In case you're in the market for something more elaborate to turn images into plottable SVGs you can check my other little project <a
-              href="https://rstr.d17e.dev">RSTR</a>.
+              href="https://rstr.ink">RSTR</a>.
     </p>
-    <Button on:click={() => window.location.href = 'https://rstr.d17e.dev'}>Visit RSTR</Button>
+    <Button href="https://rstr.ink">Visit RSTR</Button>
   </div>
 </div>
 
