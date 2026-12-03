@@ -119,7 +119,7 @@
     </div>
     <div class="linky">
       <p>🤖</p>
-      <a href="https://www.val.town/v/d17e/qrCodeWebhook" target="_blank">
+      <a href="/api">
         Need an API?
       </a>
     </div>

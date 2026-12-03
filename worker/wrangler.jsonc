@@ -7,7 +7,5 @@
 	"observability": {
 		"enabled": true
 	}
-	// Serve it from your own domain instead of (or as well as) *.workers.dev,
-	// once the zone is on Cloudflare:
-	// "routes": [{ "pattern": "qr-api.example.com", "custom_domain": true }]
+	// Also served at https://hook.qr.d17e.dev, a Custom Domain set up in the Cloudflare dashboard.
 }
