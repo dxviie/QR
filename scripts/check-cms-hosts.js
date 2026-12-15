@@ -1,7 +1,7 @@
 // Fails the build when anything the site ships mentions the Directus CMS host.
 // The CMS is not public: images and videos must come from media.d17e.dev (see src/lib/media.js).
-// Reading from the CMS during the build is fine, so the server bundle that only
-// runs while prerendering (.svelte-kit/output/server) is not checked.
+// The server bundle that only runs while prerendering (.svelte-kit/output/server)
+// is not checked.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
