@@ -64,9 +64,13 @@ npm run preview
 
 ### Business card pages and media
 
-The `/bc/[slug]` pages are prerendered from the `QrPages` collection in Directus, so the build needs
-`DIRECTUS_URL`, `DIRECTUS_LOGIN` and `DIRECTUS_PASS`. The CMS is only read during the build: images are
-served from the public CDN at `https://media.d17e.dev`, keyed by the Directus file id (see `src/lib/media.js`).
+The `/bc/[slug]` pages are prerendered from the `QrPages` collection of the Directus CMS. Directus is not
+reachable from the internet: the build reads the JSON snapshot that d17e-integration exports to a private
+storage zone (`src/lib/server/cms-snapshot.js`). Set `CMS_SNAPSHOT_URL` (e.g.
+`https://storage.bunnycdn.com/d17e-cms-snapshot/v1`) and `CMS_SNAPSHOT_KEY` (the zone's read-only password),
+or `CMS_SNAPSHOT_DIR` for a local folder with the snapshot files. Images are served from the public CDN at
+`https://media.d17e.dev`, keyed by the Directus file id (see `src/lib/media.js`). A d17e-integration build
+trigger also fires this project's Cloudflare deploy hook, so new pages go out with the site.
 The build checks that every image URL exists on the CDN, and `npm run build` fails if the output mentions
 the CMS host (`scripts/check-cms-hosts.js`).
 
